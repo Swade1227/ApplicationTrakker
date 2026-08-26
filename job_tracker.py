@@ -39,7 +39,7 @@ def migrate_entry(entry):
     """Migrate old single 'status' string to a 'tags' list."""
     if "tags" not in entry:
         old = entry.get("status", "")
-        if old == "Interested":
+        if old in ("Interested", "Interviewed"):
             old = "Interviewed"
         entry["tags"] = [old] if old in STATUS_CONFIG else []
     return entry
