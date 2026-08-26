@@ -13,10 +13,10 @@ from datetime import datetime
 
 DATA_FILE = os.path.expanduser("~/job_tracker_data.json")
 
-TAGS = ["Followed Up", "Applied", "Rejected"]
+TAGS = ["Interviewed", "Applied", "Rejected"]
 
 STATUS_CONFIG = {
-    "Followed Up": {"bg": "#F59E0B", "fg": "#FFFFFF"},
+    "Interviewed": {"bg": "#F59E0B", "fg": "#FFFFFF"},
     "Applied":     {"bg": "#3B82F6", "fg": "#FFFFFF"},
     "Rejected":    {"bg": "#EF4444", "fg": "#FFFFFF"},
 }
@@ -40,7 +40,7 @@ def migrate_entry(entry):
     if "tags" not in entry:
         old = entry.get("status", "")
         if old == "Interested":
-            old = "Followed Up"
+            old = "Interviewed"
         entry["tags"] = [old] if old in STATUS_CONFIG else []
     return entry
 
